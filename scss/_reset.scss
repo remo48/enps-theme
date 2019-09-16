@@ -1,0 +1,41 @@
+/* reset basic properties to maintain consistency between browsers */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    display: block;
+}
+
+h1 {
+    margin-block-start: 0.67em;
+    margin-block-end: 0.67em;
+    font-weight: bold;
+    font-size: $heading-size-lg;
+}
+
+h2 {
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    font-weight: bold;
+    font-size: $heading-size-md;
+}
+
+h3 {
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    font-weight: bold;
+    font-size: $heading-size-sm;
+}
+
+p, ul {
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+}
+
+a {
+    text-decoration: none;
+}

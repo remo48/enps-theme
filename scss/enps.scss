@@ -1,0 +1,339 @@
+// utilities
+@import '_variables';
+@import '_reset';
+@import '_mixins';
+@import '_functions';
+@import '_wordpress';
+
+/* general layout */
+
+html, body {
+    height: 100%;
+    font-size: 100%;
+    font-family: $primary-font;
+}
+
+
+.container {
+    margin: 0 $container-margin;
+}
+
+/* Helper Classes */
+
+.hide {
+    height: 1px;
+    width: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    position: absolute;
+
+}
+
+.hidden-laptop {
+    @include laptop {
+        display: none !important;
+    }
+}
+
+.wp-block-enps-container {
+    overflow: auto;
+    height: 100%;
+    
+    .content-wrapper {
+        max-width: 900px;
+        margin: auto;
+
+        @include counter('.is-style-enum', lower-latin);
+    }
+}
+.has-white-background-color {
+    background-color: white;
+}
+.has-black-background-color {
+    background-color: black;
+}
+.has-brown-background-color {
+    background-color: $brown;
+}
+.has-red-background-color {
+    background-color: $red;
+}
+.has-green-background-color {
+    background-color: $green;
+}
+.has-blue-background-color {
+    background-color: $blue;
+}
+
+.wp-block-separator {
+    display: block;
+    width: 100%;
+    height: $separator;
+    background-color: black;
+    border: 0;
+}
+
+
+/* Grid System */
+
+.row, .wp-block-columns {
+    display: flex;
+    flex-wrap: wrap;
+
+    @include laptop {
+        flex-wrap: nowrap;
+    }
+}
+
+.col, .wp-block-column {
+    flex-grow: 1;
+    flex-basis: 100%;
+    min-width: 0;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    margin: 0 !important;
+
+    @include laptop {
+        flex-basis: calc(50% - #{$grid-gap});
+        
+        &:not(:first-child) {
+            margin-left: $grid-gap !important;
+        }
+    }
+}
+
+.has-4-columns {
+    .col, .wp-block-column {
+        @include tablet {
+            flex-basis: calc(50% - #{$grid-gap});
+            
+            &:nth-child(2n) {
+                margin-left: $grid-gap !important;
+            }
+        }
+    }
+}
+
+/* Header */
+
+.site-header {
+    position: relative;
+
+    &::after {
+        content: '';
+        clear: both;
+        display: table;
+    }
+
+    .site-header-wrapper {
+        padding-top: $container-margin;
+    }
+
+    .site-header-spacer {
+        display: block;
+        width:100%;
+        height: 2px;
+        background-color: $red;
+        position: relative;
+        z-index: 10;
+    }
+
+    .title {
+        float: left;
+        display: block; 
+        position: relative;
+        z-index: 10;
+        
+        h2 {
+            margin: 4px 0;
+            color: $red;
+            text-transform: uppercase;
+            font-weight: 400;
+            font-family: $secondary-font;
+            font-size: $header-font-size;
+        }
+        
+    }
+}
+
+/* Footer */
+
+.site-footer {
+    background-color: $brown;
+}
+
+/* Navbar */
+
+.navbar-toggle {
+    position: relative;
+    z-index: 10;
+    float: right;
+    display: block;
+    width: 32px;  //mobile 28px, tablet 35px
+    
+    .bar1, .bar2 {
+        width: 100%;
+        height: 2px;  //mobile 2px, tablet 2.5px
+        background-color: $red;
+        margin: 6px 0;
+        transition: transform 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+
+        will-change: transform;
+    }
+    
+    &.active {
+        .bar1 {
+            transform: translate(0, 8px) rotate(45deg);
+        }
+        
+        .bar2 {
+            position: relative;
+            transform: rotate(-45deg);
+        }
+    }
+    
+    @include laptop {
+        display: none;
+    }
+}
+
+nav {
+
+
+    .main-nav {
+        z-index: 5;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100vh;
+        position: absolute;
+        top: 0;
+        left: 0;
+        visibility: hidden;
+
+        &.active {
+            visibility: visible;
+
+            li {
+                opacity: 1 !important;
+                transition: all .2s cubic-bezier(0.000, 0.995, 0.990, 1.000) .2s;
+                transform: translateX(0) !important;
+            }
+        }
+
+        @include laptop {
+            float: right;
+            position: relative;
+            display: flex;
+            visibility: visible;
+            flex-direction: row;
+            height: auto;
+            width: auto;
+
+            li {
+                opacity: 1 !important;
+                transform: translateX(0) !important;
+                transition: none;
+            }
+        }
+
+        li {
+            list-style-type: none;
+            opacity: 0;
+            
+            transform: translateX(-120px);
+            transition: all .2s cubic-bezier(0.000, 0.995, 0.990, 1.000);
+            
+            a {
+                display: block;
+                font-family: $secondary-font;
+                color: $red;
+                font-size: $header-nav-font-size;
+                text-transform: uppercase;
+                padding: .2rem 0;
+                width: auto;
+
+            }
+        }
+    }
+}
+
+.mobile-menu-bg {
+    background-color: white;
+    position: absolute;
+    top: 0;
+    left: -$container-margin;
+    width: 100vw;
+    height: 100vh;
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: visibility 0s linear .5s, opacity .5s;
+    will-change: opacity, visibility;
+
+    &.active {
+        visibility: visible;
+        opacity: 1;
+        transition: visibility 0s linear 0s, opacity .5s;
+    }
+}
+
+/* Standard Post Format */
+
+.blog-post {
+    border-bottom: solid 2.5px;
+}
+
+.entry-title {
+    text-align: center;
+
+    a{
+        color: black !important;
+    }
+}
+
+.entry-content {
+    text-align: center;
+}
+
+.entry-meta {
+    text-align: center;
+    font-family: $secondary-font;
+    color: $blue;
+
+    a {
+        color: $blue;
+    }
+}
+
+.standard-featured {
+    width: 100%;
+    margin-bottom: 2rem;
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+
+/* Button */
+
+.button-container, .wp-block-button {
+    margin: 1.25rem 0;
+    color: black;
+}
+
+.btn, .wp-block-button__link {
+    display: inline-block;
+    font-family: $secondary-font;
+    font-size: $secondary-font-size;
+    color: black;
+    padding: 0;
+    padding-top: .4em;
+    border-radius: 0;
+    background-color: transparent;
+    border-top: solid 1px;
+}

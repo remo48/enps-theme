@@ -1,0 +1,33 @@
+@mixin tablet {
+    @media (min-width: #{$tablet}) {
+        @content;
+    }
+}
+
+@mixin laptop {
+    @media (min-width: #{$laptop}) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: #{$desktop}) {
+        @content;
+    }
+}
+
+@mixin counter($class, $counter-style) {
+    counter-reset: custom-counter;
+
+    #{$class} {
+        counter-increment: custom-counter;
+
+        &::before {
+            display: block;
+            font-family: $secondary-font;
+            content: "(" counter(custom-counter, $counter-style) ")";
+            font-size: $secondary-font-size;
+            font-weight: normal;
+        }
+    }
+}
