@@ -25,10 +25,12 @@ function enps_projects( $atts, $content = null ) {
 
     ob_start();
     if ($myQuery->have_posts()) : 
+        echo '<div class="project-wrapper">';
         while ($myQuery->have_posts()) : $myQuery->the_post();
             get_template_part('template-parts/content', 'project');
         endwhile;  
         wp_reset_postdata(); 
+        echo '</div>';
     endif;
     return ob_get_clean();
 }

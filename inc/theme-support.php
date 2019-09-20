@@ -19,6 +19,12 @@ function enps_register_nav_menu() {
 }
 add_action('after_setup_theme', 'enps_register_nav_menu');
 
+$logo = get_option('activate_logo');
+if (@$logo == 1) {
+    add_theme_support( 'custom-logo' );
+}
+
+
 /*
     ==============================
         SIDEBAR FUNCTIONS

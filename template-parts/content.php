@@ -29,8 +29,10 @@
             <?php the_excerpt(); ?>
         </div>
 
-        <div class="button-container">
-            <a href="<?php the_permalink();?>" class="btn"><?php _e( 'En lire plus');?></a>
+        <div class="entry-link">
+            <div class="button-container">
+                <a href="<?php the_permalink();?>" class="btn"><?php _e( 'En lire plus');?></a>
+            </div>
         </div>
     </div>
 

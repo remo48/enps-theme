@@ -36,9 +36,21 @@ html, body {
     }
 }
 
+.show-laptop {
+    display: none;
+    @include laptop {
+        display: block;
+    }
+}
+
+.text-center {
+    text-align: center;
+}
+
 .wp-block-enps-container {
     overflow: auto;
     height: 100%;
+    padding: 1em 0;
     
     .content-wrapper {
         max-width: 900px;
@@ -72,6 +84,10 @@ html, body {
     height: $separator;
     background-color: black;
     border: 0;
+}
+
+.has-medium-font-size {
+    font-size: $font-size-lg;
 }
 
 
@@ -120,14 +136,29 @@ html, body {
 .site-header {
     position: relative;
 
-    &::after {
-        content: '';
-        clear: both;
-        display: table;
-    }
-
+    
     .site-header-wrapper {
         padding-top: $container-margin;
+
+    }
+    
+    .site-header-content {
+        display: flex;
+        justify-content: space-between;
+        
+        &::after {
+            content: '';
+            clear: both;
+            display: table;
+        }
+
+        nav {
+            order: 1;
+        }
+
+        @include laptop {
+            border-bottom: $separator solid $red;
+        }
     }
 
     .site-header-spacer {
@@ -140,7 +171,6 @@ html, body {
     }
 
     .title {
-        float: left;
         display: block; 
         position: relative;
         z-index: 10;
@@ -152,8 +182,27 @@ html, body {
             font-weight: 400;
             font-family: $secondary-font;
             font-size: $header-font-size;
+
+            @include laptop {
+                font-size: $header-nav-font-size-laptop;
+            }
         }
         
+    }
+
+    .logo {
+        display: none;
+        position: absolute;
+        margin-top: 15px;
+
+        img {
+            width: 70px;
+            height: auto;
+        }
+
+        @include laptop {
+            display: block;
+        }
     }
 }
 
@@ -161,14 +210,45 @@ html, body {
 
 .site-footer {
     background-color: $brown;
+
+
+    @include laptop {
+        margin-left: 85px;
+    }
+}
+
+/* Sidebar */
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    
+    #primary {
+        flex: 3;
+    }
+    
+    #secondary {
+        flex: 1;
+        margin-left: $grid-gap;
+    }
+
+    @include tablet {
+        font-size: 1.5em;
+    }
+    
+    @include laptop {
+        flex-direction: row-reverse;
+        margin-left: 85px;
+        font-size: 2em;
+    }
 }
 
 /* Navbar */
 
 .navbar-toggle {
+    order: 2;
     position: relative;
     z-index: 10;
-    float: right;
     display: block;
     width: 32px;  //mobile 28px, tablet 35px
     
@@ -200,7 +280,6 @@ html, body {
 
 nav {
 
-
     .main-nav {
         z-index: 5;
         margin: 0;
@@ -222,23 +301,7 @@ nav {
                 transform: translateX(0) !important;
             }
         }
-
-        @include laptop {
-            float: right;
-            position: relative;
-            display: flex;
-            visibility: visible;
-            flex-direction: row;
-            height: auto;
-            width: auto;
-
-            li {
-                opacity: 1 !important;
-                transform: translateX(0) !important;
-                transition: none;
-            }
-        }
-
+        
         li {
             list-style-type: none;
             opacity: 0;
@@ -254,7 +317,26 @@ nav {
                 text-transform: uppercase;
                 padding: .2rem 0;
                 width: auto;
+                
+            }
+        }
 
+        @include laptop {
+            position: relative;
+            visibility: visible;
+            flex-direction: row;
+            height: auto;
+            width: auto;
+
+            li {
+                opacity: 1 !important;
+                transform: translateX(0) !important;
+                transition: none;
+                margin-left: 1rem;
+
+                a {
+                    font-size: $header-nav-font-size-laptop;
+                }
             }
         }
     }
@@ -294,7 +376,7 @@ nav {
     }
 }
 
-.entry-content {
+.entry-excerpt {
     text-align: center;
 }
 
@@ -308,6 +390,10 @@ nav {
     }
 }
 
+.entry-link {
+    text-align: center;
+}
+
 .standard-featured {
     width: 100%;
     margin-bottom: 2rem;
@@ -317,6 +403,25 @@ nav {
         height: auto;
     }
 }
+
+
+/* Project Post Format */
+
+.project-wrapper {
+    @include counter('h2', decimal);
+
+    .project {
+
+        border-bottom: solid $separator black;
+
+        .project-header {
+            text-align: center;
+        
+        }
+    }
+
+}
+
 
 
 /* Button */

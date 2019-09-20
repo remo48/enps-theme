@@ -1,3 +1,5 @@
+@import '_mixins';
+
 // breakpoints
 $tablet: 400px;  // TODO: define breakpoint
 $laptop: 769px;
@@ -20,15 +22,19 @@ $grid-gap: 14px;
 $separator: 2.5px;
 
 // font-size (mobile)
-$font-size-lg: 15px;
-$font-size-md: 13px;
-$font-size-sm: 12px;
+$font-size-lg: 1em;
+$font-size-md: 0.8125em;
+$font-size-sm: 0.6em;
 
-$heading-size-lg: 22px;
-$heading-size-md: 19px;
-$heading-size-sm: 15px;
+$heading-size-lg: 1.375em;
+$heading-size-md: 1.1875em;
+$heading-size-sm: 1em;
 
-$secondary-font-size: 13.5px;
+$secondary-font-size: .8em;
 
 $header-font-size: 16px;
 $header-nav-font-size: 28px;
+
+// font-size (laptop)
+
+$header-nav-font-size-laptop: 20px;

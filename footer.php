@@ -5,6 +5,8 @@
         @package enpstheme
     */
 ?>
+    </div><!-- main-content -->
+
     <footer id="colophon" class="site-footer">
         <div class="row">
             <div class="col">

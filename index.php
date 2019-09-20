@@ -12,13 +12,20 @@ get_sidebar(); ?>
         
         <main id="main" class="site-main" role="main">
             
-            <?php 
-                if(have_posts()):
-                    while(have_posts()): the_post();
-                        get_template_part('template-parts/content');
-                    endwhile;
-                endif;
-            ?>
+            <div class="post-container">
+                <?php 
+                    if(have_posts()):
+                        while(have_posts()): the_post();
+                            get_template_part('template-parts/content');
+                        endwhile;
+                    endif;
+                ?>
+
+            </div>
+
+            <div class="button-container text-center">
+                <a href="#" class="btn"><?php _e( 'Plus d\'articles');?></a>
+            </div>
 
         </main>
     </div>

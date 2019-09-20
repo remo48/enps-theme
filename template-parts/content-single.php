@@ -28,8 +28,11 @@
     <div class="entry-content">
         <?php the_content(); ?>
 
-        <div class="button-container">
-            <a href="<?php echo get_permalink( get_option( 'page_for_posts' ) );?>" class="btn"><?php _e( 'Retourner');?></a>
+        <div class="entry-link">
+            <div class="button-container">
+                <a href="<?php echo get_permalink( get_option( 'page_for_posts' ) );?>" class="btn"><?php _e( 'Retourner');?></a>
+            </div>
+
         </div>
     </div>
 

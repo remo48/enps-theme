@@ -27,13 +27,22 @@
 
                 <div class="site-header-wrapper">
                     
+                    <div class="hidden-laptop site-header-spacer"></div>
+                    
                     <div class="site-header-content">
-                        <div class="hidden-laptop site-header-spacer"></div>
 
                         <div class="title">
                             <h1 class="hide"><?php bloginfo('name')?></h1>
-                            <a class="hidden-laptop" href="<?php get_template_directory_uri()?>"><h2>Enfant Nepalais <br /> Parrainages Scolaires</h2></a>
-                            <a href="<?php get_template_directory_uri()?>" class="logo"></a>    
+                            <a class="hidden-laptop" href="<?php echo home_url();?>"><h2>Enfant Nepalais <br /> Parrainages Scolaires</h2></a>
+                            <a class="show-laptop" href="<?php echo home_url();?>"><h2>Enfant Nepalais - Parrainages Scolaires</h2></a>
+
+                            <?php
+                            $custom_logo_id = get_theme_mod( 'custom_logo' );
+                            $logo = wp_get_attachment_image_src( $custom_logo_id , 'full' );
+                            if ( has_custom_logo() ) {
+                                    echo '<a href="'. home_url() .'" class="logo"><img src="' . esc_url( $logo[0] ) . '" alt="' . get_bloginfo( 'name' ) . '"></a>';
+                            } 
+                            ?>  
                         </div>
                         
                         <span class="navbar-toggle" id="js-navbar-toggle">
@@ -57,4 +66,7 @@
                 </div><!-- site-header-wrapper -->
                 
         </header>
+
+        <div class="main-content">
+
     

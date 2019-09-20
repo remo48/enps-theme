@@ -26,7 +26,8 @@ add_action('admin_enqueue_scripts', 'enps_load_admin_scripts');
 */
 
 function enps_load_scripts() {
-    wp_enqueue_style('enps', get_template_directory_uri() . '/css/enps.css', array(), '1.0.1', 'all');
+    // TODO change version number
+    wp_enqueue_style('enps', get_template_directory_uri() . '/css/enps.css', array(), filemtime((get_template_directory() . '/css/enps.css')), 'all');
 
     wp_enqueue_style('Fjalla One', 'https://fonts.googleapis.com/css?family=Fjalla+One');
     wp_enqueue_style('Lora', 'https://fonts.googleapis.com/css?family=Lora:400,700');
