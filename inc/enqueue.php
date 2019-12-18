@@ -18,8 +18,6 @@ add_action('admin_enqueue_scripts', 'enps_load_admin_scripts');
 
 
 /*
-@package enpstheme
-
     ==============================
         FRONTEND ENQUEUE FUNCTIONS
     ==============================
@@ -36,12 +34,25 @@ function enps_load_scripts() {
 }
 add_action('wp_enqueue_scripts', 'enps_load_scripts');
 
+/*
+    ==============================
+        GUTENBERG ENQUEUE BLOCKS
+    ==============================
+*/
+
 function enps_block_assets() {
     wp_enqueue_script(
         'enps-container-block',
         get_template_directory_uri() . '/gutenberg/blocks/container-block.js',
         array( 'wp-blocks', 'wp-element' , 'wp-editor'),
         '1.0.0'
+    );
+
+    wp_enqueue_script(
+        'enps-teaser-block', 
+        get_template_directory_uri() . "/gutenberg/blocks/teaser-block.js", 
+        array( 'wp-blocks', 'wp-element', 'wp-editor'),
+        '1.0.1'
     );
 
     wp_enqueue_script(
