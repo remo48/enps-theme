@@ -2,7 +2,7 @@
 
 // breakpoints
 $tablet: 400px;  // TODO: define breakpoint
-$laptop: 769px;
+$laptop: 1200px;
 $desktop: 1500px;
 
 // colors
@@ -22,19 +22,21 @@ $grid-gap: 14px;
 $separator: 2.5px;
 
 // font-size (mobile)
-$font-size-lg: 1em;
+$font-size-lg: 0.9em;
 $font-size-md: 0.8125em;
-$font-size-sm: 0.6em;
+$font-size-sm: 0.65em;
 
-$heading-size-lg: 1.375em;
-$heading-size-md: 1.1875em;
-$heading-size-sm: 1em;
+$heading-size-lg: 1.3em;
+$heading-size-md: 1.2em;
+$heading-size-sm: 0.9em;
 
-$secondary-font-size: .8em;
+$secondary-font-size: .9em;
+
 
 $header-font-size: 16px;
 $header-nav-font-size: 28px;
+$footer-font-size: 1.1em;
 
 // font-size (laptop)
 
-$header-nav-font-size-laptop: 20px;
+$header-nav-font-size-laptop: 22px;

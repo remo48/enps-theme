@@ -87,9 +87,23 @@ function enps_posted_meta() {
 		$comments = '<a class="comments-link" href="' . get_comments_link() . '">'. $comments .'</a>';
 	} else {
 		$comments = __('Les commentaires sont fermés');
-	}
+    }
+    
+    $categories = get_the_category();
+    $separator = ', ';
+    $output = '';
+    $i = 1;
+    if (!empty($categories)):
+        foreach ($categories as $category):
+            if ($i > 1): 
+                $output .= $separator;
+            endif;
+        $output .= '<a href="'.esc_url(get_category_link($category->term_id)).'" alt="'.esc_attr('View all posts in%s', $category->name).'">'.esc_html($category->name).'</a>';
+        ++$i;
+        endforeach;
+    endif;
 
-    return '<span class="posted-on">' . $date . '</span> / <span class=comments>' . $comments . '</span>';
+    return '<span class="posted-on">' . $date . '</span> / <span class=entry-categories>' . $output . '</span>';
 }
 
 function enps_get_attachment($num = 1) {
@@ -159,7 +173,7 @@ add_theme_support( 'editor-color-palette', array(
 add_theme_support('disable-custom-font-sizes');
 
 add_theme_support( 'editor-styles' );
-add_editor_style( 'gutenberg/style-editor.css' );
+add_editor_style( 'css/style-editor.css' );
 
 function enps_block_category( $categories, $post ) {
 	return array_merge(
@@ -173,3 +187,24 @@ function enps_block_category( $categories, $post ) {
 	);
 }
 add_filter( 'block_categories', 'enps_block_category', 10, 2);
+
+
+/*
+    ==============================
+        INFINITE SCROLL (MAKES USE OF JETPACK PLUGIN)
+    ==============================
+*/
+
+add_theme_support( 'infinite-scroll', array(
+    'container' => 'content',
+    'type' => 'click',
+    'render' => 'enps_infinite_scroll_render',
+   ) );
+
+function enps_infinite_scroll_render() {
+    if(have_posts()):
+        while(have_posts()): the_post();
+            get_template_part('template-parts/content', get_post_format());
+        endwhile;
+    endif;
+}

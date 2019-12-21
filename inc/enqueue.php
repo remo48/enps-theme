@@ -52,14 +52,14 @@ function enps_block_assets() {
         'enps-teaser-block', 
         get_template_directory_uri() . "/gutenberg/blocks/teaser-block.js", 
         array( 'wp-blocks', 'wp-element', 'wp-editor'),
-        '1.0.1'
+        '1.0.3'
     );
 
     wp_enqueue_script(
         'enps-editor',
         get_template_directory_uri() . '/gutenberg/editor.js',
-        array( 'wp-blocks', 'wp-i18n'),
-        '1.0.0'
+        array( 'wp-blocks', 'wp-element', 'wp-editor', 'wp-compose'),
+        '1.0.3'
     );
 }
 add_action('enqueue_block_editor_assets', 'enps_block_assets');

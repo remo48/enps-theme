@@ -11,11 +11,7 @@
 <article id="post-<?php the_ID(); ?>" <?php post_class('blog-post'); ?>>
         
     <header class="entry-header">
-
-        <a class="standard-featured-link" href="<?php the_permalink(); ?>">
-            <div class="standard-featured"><img src="<?php echo enps_get_attachment()?>"></div>
-        </a>
-
+    
         <div class="entry-meta">
             <?php echo enps_posted_meta();?>
         </div>

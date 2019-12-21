@@ -8,7 +8,7 @@
             withColors, 
             PanelColorSettings, 
             getColorClassName,
-            RichText,
+            ToggleControl
     } = editor;
 
     const {Fragment} = element;
@@ -30,30 +30,12 @@
             customBackgroundColor: {
                 type: 'string',
             },
-            title: {
-                type: 'array',
-                source: 'children',
-                selector: 'h3',
-            },
-            text: {
-                type: 'array',
-                source: 'children',
-                selector: 'p',
-            },
-            button_text: {
-                type: 'string',
+            isSmall: {
+                type: 'boolean'
             },
         },
         
-        edit: withColors('backgroundColor')( function(props) {
-
-            function onChangeTitle (newTitle) {
-                props.setAttributes( {title: newTitle} );
-            }
-
-            function onChangeLink (newLink) {
-                props.setAttributes( {text: newLink} );
-            }
+        edit: withColors('backgroundColor')( function(props) {  
 
             var bgClass = (( props.backgroundColor.class || '') + ' ' + props.className).trim();
 
@@ -62,35 +44,102 @@
                 padding: '10px',
             };
 
-            return (
-                el( Fragment, {},
-                    el( InspectorControls, {},
-                        el( PanelColorSettings, {
-                            title: 'Background Color Options',
-                            colorSettings: [{
-                                value: props.backgroundColor.color,
-                                label: 'Background Color',
-                                onChange: props.setBackgroundColor,
-                            }]
-                        })
-                    ),
-
-                    el( 'div', { className: bgClass, style: bgStyle},
-                        el(InnerBlocks,
-                            {
-                                allowedBlocks: [ 'core/paragraph', 'core/heading', 'core/button'],
-                                template: [ 
-                                    ['core/heading', {align: 'center',
-                                                      level: '3'}], 
-                                    ['core/paragraph', {align: 'center',
-                                                        fontSize: 'medium'}], 
-                                    ['core/button', {align: 'center'}] 
-                                ]
-                            }
-                        ),
-                    )
+            const inspectCtrl = 
+                el( InspectorControls, {},
+                    el( PanelColorSettings, {
+                        title: 'Background Color Options',
+                        colorSettings: [{
+                            value: props.backgroundColor.color,
+                            label: 'Background Color',
+                            onChange: props.setBackgroundColor,
+                        }]
+                    }),
+                    el( ToggleControl , {
+                        title: 'Teaser size',
+                        isSmall: {
+                            value: props.isSmall,
+                            label: 'Small',
+                            onChange: (newSize) => {props.setAttribute({isSmall: newSize});}
+                        }
+                    })
                 )
-            );
+
+            // if (props.isSmall) {
+            //     return (
+            //         el( Fragment, {},
+            //             el( InspectorControls, {},
+            //                 el( PanelColorSettings, {
+            //                     title: 'Background Color Options',
+            //                     colorSettings: [{
+            //                         value: props.backgroundColor.color,
+            //                         label: 'Background Color',
+            //                         onChange: props.setBackgroundColor,
+            //                     }]
+            //                 }),
+            //                 el( ToggleControl , {
+            //                     title: 'Teaser size',
+            //                     isSmall: {
+            //                         value: props.isSmall,
+            //                         label: 'Small',
+            //                         onChange: (newSize) => {props.setAttribute({isSmall: newSize});}
+            //                     }
+            //                 })
+            //             ),
+
+            //             el( 'div', { className: bgClass, style: bgStyle},
+            //                 el(InnerBlocks,
+            //                     {
+            //                         template: [
+            //                             ['core/heading', {align: 'center',
+            //                                             level: '4'}], 
+            //                             ['core/paragraph', {fontSize: 'small'}], 
+            //                             ['core/button', {align: 'center'}] 
+            //                         ]
+            //                     }
+            //                 ),
+            //             )
+            //         )
+            //     );
+            // } else {
+
+                return (
+                    el( Fragment, {},
+                        el( InspectorControls, {},
+                            el( PanelColorSettings, {
+                                title: 'Background Color Options',
+                                colorSettings: [{
+                                    value: props.backgroundColor.color,
+                                    label: 'Background Color',
+                                    onChange: props.setBackgroundColor,
+                                }]
+                            }),
+                            // el( PanelBody, {title: 'Teaser Size', initialOpen = true},
+                            //     el (PanelRow, {}, 
+                            //         el( ToggleControl , {
+                            //             label: 'Teaser size',
+                            //             value: props.attributes.isSmall,
+                            //             onChange: (newSize) => {props.setAttribute({isSmall: newSize});}
+                            //         })
+                            //     )
+                            // )
+                        ),
+
+                        el( 'div', { className: bgClass, style: bgStyle},
+                            el(InnerBlocks,
+                                {
+                                    template: [
+                                        ['core/heading', {align: 'center',
+                                                        level: '3'}], 
+                                        ['core/paragraph', {align: 'center',
+                                                            fontSize: 'medium'}], 
+                                        ['core/button', {align: 'center'}] 
+                                    ]
+                                }
+                            ),
+                        )
+                    )
+                );
+            // }
         }),
 
         save: function(props) {
@@ -103,11 +152,10 @@
                 backgroundColor: bgClass ? undefined : props.attributes.customBackgroundColor,
             }
 
-            console.log(props.attributes.customBackgroundColor);
-
             return (
                 el( 'div', { className: bgClasses, style: bgStyle },
-                    el('div', {className: 'teaser'},
+                    el('hr', {className: 'wp-block-separator'}),
+                    el('div', {className: 'teaser-content'},
                         el(InnerBlocks.Content, {})
                     )
                 )

@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "AAAA,uBAAuB;AACvB,AAAA,SAAS,CAAC;EACN,SAAS,EAAE,KAAK;CACnB;;AAED,4BAA4B;AAC5B,AAAA,SAAS,CAAA,AAAA,UAAC,CAAW,MAAM,AAAjB,EAAmB;EACzB,SAAS,EAAE,MAAM;CACpB;;AAED,iCAAiC;AACjC,AAAA,SAAS,CAAA,AAAA,UAAC,CAAW,MAAM,AAAjB,EAAmB;EACzB,SAAS,EAAE,IAAI;CAClB",
+    "sources": [
+        "../gutenberg/style-editor.scss"
+    ],
+    "names": [],
+    "file": "style-editor.css"
+}

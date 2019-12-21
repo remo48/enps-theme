@@ -18,6 +18,22 @@ html, body {
     margin: 0 $container-margin;
 }
 
+.entry-content,
+.page-content {
+    * {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    > *:not(.is-style-full-width-image):not(.wp-block-columns):not(.wp-block-enps-teaser):not(hr):not(.project-wrapper):not(.wp-blocks-enps-container):not(.content-wrapper) {
+        max-width: 60rem;
+    }
+}
+
+.wp-block-columns, .wp-block-enps-container {
+    max-width: 100% !important;
+}
+
 /* Helper Classes */
 
 .hide {
@@ -43,8 +59,19 @@ html, body {
     }
 }
 
-.text-center {
+.text-center,
+.has-text-align-center {
     text-align: center;
+}
+
+.wp-block-enps-teaser {
+    overflow: auto;
+    height: 100%;
+
+    .teaser-content {
+        max-width: 60rem;
+        padding: 1rem;
+    }
 }
 
 .wp-block-enps-container {
@@ -53,9 +80,6 @@ html, body {
     padding: 1em 0;
     
     .content-wrapper {
-        max-width: 900px;
-        margin: auto;
-
         @include counter('.is-style-enum', lower-latin);
     }
 }
@@ -90,6 +114,21 @@ html, body {
     font-size: $font-size-lg;
 }
 
+.wp-block-image {
+    margin-bottom: 0;
+}
+
+.wp-block-image.is-style-full-width-image {
+    img {
+        width: 100%;
+        max-height: 800px;
+        object-fit: cover;
+    }
+}
+
+.is-style-full-width-image {
+    width: 100%;
+}
 
 /* Grid System */
 
@@ -176,15 +215,17 @@ html, body {
         z-index: 10;
         
         h2 {
-            margin: 4px 0;
             color: $red;
             text-transform: uppercase;
             font-weight: 400;
             font-family: $secondary-font;
             font-size: $header-font-size;
+            margin: 4px 0;
 
             @include laptop {
                 font-size: $header-nav-font-size-laptop;
+                margin-block-start: 0.83em;
+                margin-block-end: 0.83em;
             }
         }
         
@@ -211,8 +252,12 @@ html, body {
 .site-footer {
     background-color: $brown;
 
+    @include tablet {
+        font-size: 1.5em;
+    }
 
     @include laptop {
+        font-size: 2em;;
         margin-left: 85px;
     }
 }
@@ -229,7 +274,6 @@ html, body {
     
     #secondary {
         flex: 1;
-        margin-left: $grid-gap;
     }
 
     @include tablet {
@@ -240,6 +284,31 @@ html, body {
         flex-direction: row-reverse;
         margin-left: 85px;
         font-size: 2em;
+
+        #secondary {
+            margin-left: $grid-gap;
+        }
+    }
+
+    aside {
+        .enps-widget-title {
+            font-family: $secondary-font;
+            font-size: $secondary-font-size;
+            font-weight: normal;
+        }
+        
+        ul {
+            li {
+                font-family: $secondary-font;
+                font-size: 0.85rem;
+                list-style-type: none;
+                
+                a {
+                    color: black;
+                }
+                
+            }
+        }
     }
 }
 
@@ -306,7 +375,6 @@ nav {
             list-style-type: none;
             opacity: 0;
             
-            transform: translateX(-120px);
             transition: all .2s cubic-bezier(0.000, 0.995, 0.990, 1.000);
             
             a {
@@ -333,6 +401,8 @@ nav {
                 transform: translateX(0) !important;
                 transition: none;
                 margin-left: 1rem;
+                margin-top: 0.8rem;
+                margin-bottom: 1rem;
 
                 a {
                     font-size: $header-nav-font-size-laptop;
@@ -349,6 +419,7 @@ nav {
     left: -$container-margin;
     width: 100vw;
     height: 100vh;
+    z-index: 2;
     
     opacity: 0;
     visibility: hidden;
@@ -359,6 +430,82 @@ nav {
         visibility: visible;
         opacity: 1;
         transition: visibility 0s linear 0s, opacity .5s;
+    }
+}
+
+nav {
+    .footer-nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: left;
+        li {
+            list-style-type: none;
+            
+            a {
+                display: block;
+                font-family: $secondary-font;
+                color: black;
+                font-size: $footer-font-size;
+                text-transform: uppercase;
+                padding: .2rem;
+                margin: 0 .8rem;
+                width: auto;
+            }
+        }
+    }
+}
+
+/* Recent Posts Section */
+
+.wp-block-latest-posts {
+    //background-color: $blue;
+    display: flex;
+    flex-wrap: wrap;
+
+    @include laptop {
+        flex-wrap: nowrap;
+    }
+
+    li {
+        list-style-type: none;
+        color: black;
+        
+        a {
+            font-size: $heading-size-sm;
+            color: black;
+            text-align: center;
+        }
+
+        .wp-block-latest-posts__post-excerpt {
+            a {
+                display: block;
+                margin: 0;
+                font-family: $secondary-font;
+            }
+        }
+
+        flex-grow: 1;
+        flex-basis: 100%;
+        min-width: 0;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        margin: 0 !important;
+
+        @include laptop {
+            flex-basis: calc(50% - #{$grid-gap});
+            
+            &:not(:first-child) {
+                margin-left: $grid-gap !important;
+            }
+        }
+
+        @include tablet {
+            flex-basis: calc(50% - #{$grid-gap});
+            
+            &:nth-child(2n) {
+                margin-left: $grid-gap !important;
+            }
+        }
     }
 }
 
@@ -411,6 +558,9 @@ nav {
     @include counter('h2', decimal);
 
     .project {
+        .wp-block-image {
+            margin-bottom: 1rem;
+        }
 
         border-bottom: solid $separator black;
 
@@ -426,19 +576,81 @@ nav {
 
 /* Button */
 
-.button-container, .wp-block-button {
+.button-container, .wp-block-button, #infinite-handle {
     margin: 1.25rem 0;
     color: black;
 }
 
-.btn, .wp-block-button__link {
-    display: inline-block;
-    font-family: $secondary-font;
-    font-size: $secondary-font-size;
-    color: black;
-    padding: 0;
-    padding-top: .4em;
-    border-radius: 0;
-    background-color: transparent;
-    border-top: solid 1px;
+#infinite-handle span {
+    background: transparent !important;
+    font-size: inherit !important;
+    display: block !important;
+
+    
+    button {
+        display: block !important;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 0 !important;
+        &:before {
+            content: 'Plus d\'articles' !important;
+            line-height: 1.7rem;
+            font-size: .9rem;
+
+            @include tablet {
+                font-size: 1.35rem;
+                line-height: 2.2rem;
+            }
+
+            @include laptop {
+                font-size: 1.8rem;
+                line-height: 3rem;
+            }
+
+        }
+    }
+
+}
+
+.is-style-enps-button-small {
+    margin: 1rem 0;
+    font-size: 0.9em;
+
+    .wp-block-button__link {
+        padding-top: .25rem;
+    }
+}
+
+.btn, .wp-block-button__link, button {
+    display: inline-block !important;
+    font-family: $secondary-font !important;
+    font-size: $secondary-font-size !important;
+    color: black !important;
+    padding: 0 !important;
+    padding-top: .4em !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border-top: solid 1px !important;
+}
+
+/* table */
+
+.wp-block-table {
+
+    table {
+        font-size: $secondary-font-size;
+        width: 100%;
+
+        th, td{
+            text-align: left;
+            padding: 0.2rem;
+            border-bottom: 2px solid black;
+        }
+    }
+
+    &.table-white {
+        table th {
+            color: white;
+        }
+    }
 }

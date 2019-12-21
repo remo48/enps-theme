@@ -9,7 +9,8 @@
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class('page'); ?>>
-        
-    <?php the_content(); ?>
+    <div class="page-content">
+        <?php the_content(); ?>
+    </div>     
 
 </article>

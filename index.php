@@ -12,7 +12,7 @@ get_sidebar(); ?>
         
         <main id="main" class="site-main" role="main">
             
-            <div class="post-container">
+            <div id="content" class="post-container">
                 <?php 
                     if(have_posts()):
                         while(have_posts()): the_post();
@@ -21,10 +21,6 @@ get_sidebar(); ?>
                     endif;
                 ?>
 
-            </div>
-
-            <div class="button-container text-center">
-                <a href="#" class="btn"><?php _e( 'Plus d\'articles');?></a>
             </div>
 
         </main>
