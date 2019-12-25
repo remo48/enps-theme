@@ -121,7 +121,7 @@ function enps_project_custom_post_type() {
         'menu_position'     => 25,
         'menu_icon'         => 'dashicons-text-page',
         'show_in_rest'      => true,
-        'supports'          => array('title', 'editor', 'author')
+        'supports'          => array('title', 'editor', 'author', 'page-attributes')
     );
 
     register_post_type('enps-project', $args);

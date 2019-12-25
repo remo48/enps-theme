@@ -32,6 +32,7 @@ html, body {
 
 .wp-block-columns, .wp-block-enps-container {
     max-width: 100% !important;
+    margin-bottom: 0 !important;
 }
 
 /* Helper Classes */
@@ -77,10 +78,14 @@ html, body {
 .wp-block-enps-container {
     overflow: auto;
     height: 100%;
-    padding: 1em 0;
     
     .content-wrapper {
         @include counter('.is-style-enum', lower-latin);
+        padding: 1.3rem;
+
+        > *:not(.wp-block-columns) {
+            max-width: 60rem;
+        }
     }
 }
 .has-white-background-color {
@@ -577,7 +582,7 @@ nav {
 /* Button */
 
 .button-container, .wp-block-button, #infinite-handle {
-    margin: 1.25rem 0;
+    margin: 2.3rem 0 1.6rem 0;
     color: black;
 }
 
