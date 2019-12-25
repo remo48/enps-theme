@@ -638,6 +638,23 @@ nav {
     border-top: solid 1px !important;
 }
 
+/* List */
+
+ul.is-style-dash {
+    list-style-type: none;
+    li {
+        margin-left: 1.2em;
+        margin-block-start: 1rem;
+        margin-block-end: 1rem;
+        &::before {
+            position: absolute;
+            content: "-";
+            margin-left: -1.2em;
+            
+        }
+    }
+}
+
 /* table */
 
 .wp-block-table {

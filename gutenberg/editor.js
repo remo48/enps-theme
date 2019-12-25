@@ -37,6 +37,12 @@ wp.domReady( () => {
         isDefault: false,
     });
 
+    wp.blocks.registerBlockStyle( 'core/list', {
+        name: 'dash',
+        label: 'Dash',
+        isDefault: true,
+    });
+
     /* custom block inspector controls */
 
     const enableKickerOnBlocks = [ 'core/heading' ];
