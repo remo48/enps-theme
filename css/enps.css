@@ -260,7 +260,7 @@ html, body {
   display: block;
   font-family: "Fjalla One", sans-serif;
   content: "(" counter(custom-counter, lower-latin) ")";
-  font-size: 0.9em;
+  font-size: 0.8em;
   font-weight: normal;
 }
 
@@ -812,7 +812,7 @@ nav .footer-nav li a {
   display: block;
   font-family: "Fjalla One", sans-serif;
   content: "(" counter(custom-counter, decimal) ")";
-  font-size: 0.9em;
+  font-size: 0.8em;
   font-weight: normal;
 }
 
@@ -907,7 +907,7 @@ ul.is-style-dash li::before {
   margin-left: -1.2em;
 }
 
-/* table */
+/* Table */
 .wp-block-table table {
   font-size: 0.9em;
   width: 100%;
@@ -921,5 +921,22 @@ ul.is-style-dash li::before {
 
 .wp-block-table.table-white table th {
   color: white;
+}
+
+/* Kicker */
+.enps-has-kicker {
+  margin: 2rem auto;
+  padding: 1px;
+}
+
+.enps-has-kicker .enps-kicker {
+  text-align: center;
+  font-family: "Fjalla One", sans-serif;
+  font-size: 0.8em;
+}
+
+.enps-has-kicker h2 {
+  -webkit-margin-before: .2em;
+          margin-block-start: .2em;
 }
 /*# sourceMappingURL=enps.css.map */

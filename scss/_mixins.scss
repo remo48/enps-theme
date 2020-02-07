@@ -26,7 +26,7 @@
             display: block;
             font-family: $secondary-font;
             content: "(" counter(custom-counter, $counter-style) ")";
-            font-size: $secondary-font-size;
+            font-size: $kicker-font-size;
             font-weight: normal;
         }
     }

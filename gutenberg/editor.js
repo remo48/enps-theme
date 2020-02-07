@@ -47,17 +47,6 @@ wp.domReady( () => {
 
     const enableKickerOnBlocks = [ 'core/heading' ];
 
-    const kickerOptions = [
-        {
-            label: 'None',
-            value: '',
-        },
-        {
-            label: 'Enumeration',
-            value: 'enumeration',
-        },
-    ];
-
     const addKickerControlAttribute = ( settings, name ) => {
         // Do nothing if it's another block than our defined ones.
         if ( ! enableKickerOnBlocks.includes( name ) ) {
@@ -66,14 +55,14 @@ wp.domReady( () => {
     
         // Use Lodash's assign to gracefully handle if attributes are undefined
         settings.attributes = lodash.assign( settings.attributes, {
-            kicker: {
-                type: 'string',
-                default: kickerOptions[ 0 ].value,
+            isEnabledKicker: {
+                type: 'boolean',
+                default: false,
             },
 
             customKicker: {
                 type: 'string',
-                default: kickerOptions[ 0 ].value,
+                default: '',
             }
         } );
     
@@ -83,15 +72,14 @@ wp.domReady( () => {
     wp.hooks.addFilter( 'blocks.registerBlockType', 'enps/attribute/kicker', addKickerControlAttribute );
 
     const { createHigherOrderComponent } = wp.compose;
-    const { Fragment } = wp.element;
+    const { cloneElement, Fragment } = wp.element;
     const { InspectorControls } = wp.editor;
-    const { PanelBody, SelectControl, TextControl} = wp.components;
+    const { PanelBody, CheckboxControl, TextControl} = wp.components;
 
     var el = wp.element.createElement;
 
     const withKickerControl = createHigherOrderComponent( ( BlockEdit ) => {
         return ( props ) => {
-            // Do nothing if it's another block than our defined ones.
             if ( ! enableKickerOnBlocks.includes( props.name ) ) {
                 return el(
                     Fragment, {},
@@ -99,15 +87,12 @@ wp.domReady( () => {
                 )
             }
     
-            const { kicker, customKicker } = props.attributes;
+            const { isEnabledKicker, customKicker } = props.attributes;
     
-            // add has-spacing-xy class to block
-            if ( kicker ) {
-                props.attributes.className = `has-kicker-${ kicker }`;
-            }
     
             return (
                 el( Fragment, {},
+                    isEnabledKicker && el('div', {className: 'enps-kicker'}, customKicker),
                     el(BlockEdit, props),
                     el(InspectorControls, {},
                         el(PanelBody,
@@ -115,18 +100,17 @@ wp.domReady( () => {
                                 title: 'Kicker Control',
                                 initialOpen: 'true',
                             },
-                            el(SelectControl, 
+                            el(CheckboxControl, 
                                 {
-                                    label: 'Kicker Type',
-                                    value: kicker,
-                                    options: kickerOptions,
+                                    label: 'Activate Kicker',
+                                    checked: isEnabledKicker,
                                     onChange: (selectedKicker) => {
-                                        props.setAttributes({ kicker: selectedKicker});
+                                        props.setAttributes({ isEnabledKicker: selectedKicker});
                                     }
 
                                 }
                             ),
-                            el(TextControl,
+                            isEnabledKicker && el(TextControl,
                                 {
                                     label: 'Custom Kicker',
                                     value: customKicker,
@@ -144,23 +128,24 @@ wp.domReady( () => {
     
     wp.hooks.addFilter( 'editor.BlockEdit', 'enps/with-kicker-control', withKickerControl );
 
-    const addKickerProps = ( saveElementProps, blockType, attributes ) => {
+    const addKickerProps = ( saveElement, blockType, attributes ) => {
         // Do nothing if it's another block than our defined ones.
         if ( ! enableKickerOnBlocks.includes( blockType.name ) ) {
-            return saveElementProps;
+            return saveElement;
         }
     
-        const margins = {
-            enumerate: 'blue',
-        };
-    
-        if ( attributes.kicker in margins ) {
-            // Use Lodash's assign to gracefully handle if attributes are undefined
-            assign( saveElementProps, { style: { 'color': margins[ attributes.kicker ] } } );
+        const { isEnabledKicker, customKicker } = attributes;
+
+        if ( isEnabledKicker ) {
+            return el('div', {className: "enps-has-kicker"}, 
+                [isEnabledKicker && el('div', {className: 'enps-kicker'}, customKicker), 
+                saveElement]
+            )
         }
-    
-        return saveElementProps;
+        
+        return saveElement;
     };
     
-    wp.hooks.addFilter( 'blocks.getSaveContent.extraProps', 'enps/get-save-content/extra-props', addKickerProps );
+    wp.hooks.addFilter( 'blocks.getSaveElement', 'enps/addKickerProps', addKickerProps );
+
 } );

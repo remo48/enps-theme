@@ -655,7 +655,7 @@ ul.is-style-dash {
     }
 }
 
-/* table */
+/* Table */
 
 .wp-block-table {
 
@@ -675,4 +675,21 @@ ul.is-style-dash {
             color: white;
         }
     }
+}
+
+/* Kicker */
+.enps-has-kicker {
+    margin: 2rem auto;
+    padding: 1px;
+
+    .enps-kicker {
+        text-align: center;
+        font-family: $secondary-font;
+        font-size: $kicker-font-size;
+    }
+
+    h2 {
+        margin-block-start: .2em;
+    }
+
 }
