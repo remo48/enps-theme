@@ -59,7 +59,7 @@ function enps_block_assets() {
         'enps-editor',
         get_template_directory_uri() . '/gutenberg/editor.js',
         array( 'wp-blocks', 'wp-element', 'wp-editor', 'wp-compose'),
-        '1.0.6'
+        '1.0.7'
     );
 }
 add_action('enqueue_block_editor_assets', 'enps_block_assets');
