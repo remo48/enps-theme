@@ -25,7 +25,10 @@ html, body {
         margin-right: auto;
     }
 
-    > *:not(.is-style-full-width-image):not(.wp-block-columns):not(.wp-block-enps-teaser):not(hr):not(.project-wrapper):not(.wp-blocks-enps-container):not(.content-wrapper) {
+    > *:not(.is-style-full-width-image)
+    :not(.wp-block-columns):not(.wp-block-enps-teaser)
+    :not(hr):not(.project-wrapper):not(.wp-blocks-enps-container)
+    :not(.content-wrapper):not(.wp-block-contact-form-7-contact-form-selector) {
         max-width: 60rem;
     }
 }
@@ -119,8 +122,17 @@ html, body {
     font-size: $font-size-lg;
 }
 
+.has-normal-font-size {
+    font-size: $font-size-sm;
+}
+
 .wp-block-image {
     margin-bottom: 0;
+
+    > img {
+        width: auto;
+        height: auto;
+    }
 }
 
 .wp-block-image.is-style-full-width-image {
@@ -296,22 +308,54 @@ html, body {
     }
 
     aside {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding-top: 2rem;
+
+        .widget_search {
+            width: 100%;
+
+            #searchsubmit {
+                border-top: none !important;
+            }
+        }
+
+        .enps-widget:not(:last-child) {
+            margin-right: 2rem;
+        }
+
         .enps-widget-title {
             font-family: $secondary-font;
-            font-size: $secondary-font-size;
+            font-size: $font-size-md;
             font-weight: normal;
         }
         
         ul {
             li {
                 font-family: $secondary-font;
-                font-size: 0.85rem;
+                font-size: 1.2em;
                 list-style-type: none;
+                text-transform: lowercase;
                 
                 a {
                     color: black;
                 }
                 
+            }
+        }
+
+        @include laptop {
+            flex-direction: column;
+
+            .enps-widget-title {
+                font-size: $font-size-sm;
+            }
+
+            ul {
+                li {
+                    font-size: 0.9em;
+                }
             }
         }
     }
@@ -388,10 +432,19 @@ nav {
                 color: $red;
                 font-size: $header-nav-font-size;
                 text-transform: uppercase;
-                padding: .2rem 0;
+                padding: .15rem 0;
                 width: auto;
+                border-top: solid transparent 2px;
+
+                &:hover {
+                    text-decoration: overline dotted;
+                }
                 
             }
+        }
+
+        .current-menu-item > a {
+            text-decoration: overline;
         }
 
         @include laptop {
@@ -660,19 +713,23 @@ ul.is-style-dash {
 .wp-block-table {
 
     table {
-        font-size: $secondary-font-size;
+        font-size: $font-size-md;
+        font-family: $secondary-font;
         width: 100%;
+        border-collapse: collapse;
 
         th, td{
             text-align: left;
-            padding: 0.2rem;
-            border-bottom: 2px solid black;
+            padding: 0.3rem;
+            
         }
-    }
 
-    &.table-white {
-        table th {
-            color: white;
+        th {
+            font-weight: normal;
+        }
+
+        td {
+            border-top: 2px solid black;
         }
     }
 }
@@ -692,4 +749,52 @@ ul.is-style-dash {
         margin-block-start: .2em;
     }
 
+}
+
+/* Form */
+input, textarea {
+    margin: 8px 0;
+    padding: 5px 0;
+    font-size: $font-size-md;
+}
+
+input[type=email], input[type=text] {
+    border: none;
+    border-bottom: 3px solid black;
+
+    &:focus {
+        border-bottom: 3px dotted black;
+    }
+}
+
+textarea {
+    border: 3px solid black;
+    padding: 10px;
+
+    &:focus {
+        border: 3px dotted black;
+    }
+}
+
+input[type=button], input[type=submit], input[type=reset] {
+    display: inline-block !important;
+    font-family: $secondary-font !important;
+    font-size: $secondary-font-size !important;
+    color: black !important;
+    padding: 0 !important;
+    padding-top: .4em !important;
+    border: none;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    border-top: solid 1px !important;
+    cursor: pointer;
+  }
+
+.wpcf7 {
+    margin: 3rem 0;
+
+    label {
+        display: inline-block;
+        width: 100px;
+    }
 }
