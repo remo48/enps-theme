@@ -1,0 +1,28 @@
+{
+  "name": "enps-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ENPS – Enfant Népalais, Parrainages Scolaires: WordPress block theme",
+  "scripts": {
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:clean": "wp-env clean all",
+    "env:destroy": "wp-env destroy",
+    "env:logs": "wp-env logs",
+    "wp": "wp-env run cli wp",
+    "content:import": "bash bin/import-content.sh",
+    "lint:css": "wp-scripts lint-style 'themes/**/*.css'",
+    "lint:js": "wp-scripts lint-js themes",
+    "format": "wp-scripts format themes",
+    "lint": "npm run lint:css && npm run lint:js",
+    "build": "bash bin/build.sh",
+    "version": "node bin/sync-version.js && git add themes/enps/style.css"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^12.4.1",
+    "@wordpress/scripts": "^38.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+# WordPress exports of enps.ch contain personal data (author e-mails, addresses).
+/import/

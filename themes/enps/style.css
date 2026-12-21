@@ -1,0 +1,581 @@
+/*
+Theme Name: ENPS
+Description: Block theme for ENPS – Enfants Népalais, Parrainages Scolaires. Built from the ENPS Design System (2017 web design package).
+Version: 1.0.0
+Requires at least: 6.7
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+Text Domain: enps
+Theme URI: https://github.com/remo48/enps-theme
+Update URI: https://github.com/remo48/enps-theme
+*/
+
+/*
+ * Only what theme.json cannot express lives here. Values come from
+ * theme.json presets (--wp--preset--*) and custom tokens (--wp--custom--*).
+ *
+ * Breakpoints: 600px (core navigation overlay), 782px (core columns stack
+ * below it), 1024px (logo rail and desktop navigation), 1200px (news grid).
+ */
+
+.wp-site-blocks {
+	max-width: 1920px;
+	margin-inline: auto;
+	padding-inline: var(--wp--preset--spacing--20);
+}
+
+/* Header, frame and footer sit directly on each other: no gaps. */
+.wp-site-blocks > *,
+.enps-body > * {
+	margin-block-start: 0;
+}
+
+/*
+ * Content touches the header rule and the footer when it starts or ends
+ * with a full-width block (hero image, panel). Text gets breathing room.
+ */
+.enps-body main > :first-child:not(.alignfull),
+.enps-body .wp-block-post-content.alignfull > :first-child:not(.alignfull) {
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+.enps-body main > :last-child:not(.alignfull),
+.enps-body .wp-block-post-content.alignfull > :last-child:not(.alignfull) {
+	margin-block-end: var(--wp--preset--spacing--80);
+}
+
+/* ---------- Page frame: header, 120px logo rail, content column ---------- */
+
+.enps-header {
+	border-bottom: var(--wp--custom--rule--thick) solid var(--wp--preset--color--rouge);
+}
+
+.enps-header .wp-block-site-logo img {
+	width: 34px;
+}
+
+.enps-frame {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr);
+	align-items: start;
+}
+
+.enps-frame > * {
+	margin-block-start: 0;
+}
+
+.enps-rail {
+	padding: 18px 0 0;
+}
+
+@media (min-width: 1024px) {
+
+	.enps-header .wp-block-site-logo {
+		display: none;
+	}
+}
+
+@media (max-width: 1023px) {
+
+	.enps-frame {
+		display: block;
+	}
+
+	.enps-rail {
+		display: none;
+	}
+
+	/*
+	 * The rule moves to the top of the header and doubles as the hamburger's
+	 * first line; logo and tagline hang below it. It is drawn as its own layer
+	 * so it stays visible above the open menu overlay.
+	 */
+	.enps-header {
+		position: relative;
+		margin-top: var(--wp--preset--spacing--20);
+		align-items: flex-start;
+		padding-top: 0 !important;
+		border-bottom: 0;
+	}
+
+	.enps-header::before {
+		content: "";
+		position: absolute;
+		z-index: var(--wp--custom--z-index--above-overlay);
+		top: 0;
+		left: 0;
+		right: 0;
+		height: var(--wp--custom--rule--thin);
+		background: var(--wp--preset--color--rouge);
+	}
+
+	.enps-header > .wp-block-group {
+		align-items: flex-start;
+		margin-top: 10px;
+	}
+}
+
+/* ---------- Navigation ---------- */
+
+/* Opening the overlay hides the scrollbar: keep the header from shifting. */
+html {
+	scrollbar-gutter: stable;
+}
+
+.enps-header .wp-block-navigation-item__content {
+	border-top: var(--wp--custom--rule--thin) solid transparent;
+}
+
+.enps-header .wp-block-navigation .current-menu-item > .wp-block-navigation-item__content {
+	border-top-color: currentcolor;
+}
+
+/* Tablets get the overlay menu too (core switches at 600px). */
+@media (min-width: 600px) and (max-width: 1023px) {
+
+	.enps-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: block;
+	}
+
+	.enps-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+/*
+ * Hamburger: the header rule is its first line, these are the other two, as
+ * thick as the rule. It stays above the open overlay and turns into a cross
+ * (assets/js/menu.js makes it close the menu).
+ */
+.enps-header .wp-block-navigation__responsive-container-open {
+	position: relative;
+	z-index: var(--wp--custom--z-index--above-overlay);
+	width: 28px;
+	height: 24px;
+	padding: 0;
+	color: var(--wp--preset--color--rouge);
+}
+
+.enps-header .wp-block-navigation__responsive-container-open svg {
+	display: none;
+}
+
+.enps-header .wp-block-navigation__responsive-container-open::before,
+.enps-header .wp-block-navigation__responsive-container-open::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: var(--wp--custom--rule--thin);
+	background: currentcolor;
+	transition: transform 0.2s ease, top 0.2s ease;
+}
+
+.enps-header .wp-block-navigation__responsive-container-open::before {
+	top: 9px;
+}
+
+.enps-header .wp-block-navigation__responsive-container-open::after {
+	top: 18px;
+}
+
+.enps-header .wp-block-navigation:has(.is-menu-open) .wp-block-navigation__responsive-container-open::before,
+.enps-header .wp-block-navigation:has(.is-menu-open) .wp-block-navigation__responsive-container-open::after {
+	top: 14px;
+	transform: rotate(45deg);
+}
+
+.enps-header .wp-block-navigation:has(.is-menu-open) .wp-block-navigation__responsive-container-open::after {
+	transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.enps-header .wp-block-navigation__responsive-container-open::before,
+	.enps-header .wp-block-navigation__responsive-container-open::after {
+		transition: none;
+	}
+}
+
+/* Logo and tagline stay visible above the open overlay. */
+.enps-header > .wp-block-group {
+	position: relative;
+	z-index: var(--wp--custom--z-index--above-overlay);
+}
+
+/*
+ * Core's close button is replaced by the cross; it stays for screen readers
+ * and keyboard users. Its keyboard focus is shown on the cross (menu.js).
+ */
+.enps-header .wp-block-navigation__responsive-container-close {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.enps-header .wp-block-navigation__responsive-container-open.is-close-focused {
+	outline: var(--wp--custom--rule--thin) solid var(--wp--preset--color--rouge);
+	outline-offset: 4px;
+}
+
+/* Overlay: the menu starts below the header, left-aligned and large. */
+.enps-header .wp-block-navigation__responsive-container.is-menu-open {
+	padding: var(--enps-menu-top, 120px) var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+	animation: none;
+}
+
+.enps-header .is-menu-open .wp-block-navigation__responsive-dialog {
+	margin-top: 0;
+}
+
+.enps-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	align-items: flex-start;
+	padding-top: var(--wp--preset--spacing--40);
+	font-size: var(--wp--preset--font-size--title);
+}
+
+.enps-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
+	align-items: flex-start;
+	gap: 0.45em;
+}
+
+.enps-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+	font-size: var(--wp--preset--font-size--statement);
+	line-height: 1.3;
+}
+
+.enps-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	padding: 0.05em 0 0;
+}
+
+/* ---------- Typography helpers ---------- */
+
+:where(.wp-block-heading):not([class*="has-text-align-"]) {
+	text-align: center;
+}
+
+.has-statement-font-size {
+	line-height: var(--wp--custom--line-height--statement);
+}
+
+.has-title-font-size {
+	line-height: var(--wp--custom--line-height--title);
+}
+
+.has-lead-font-size {
+	line-height: var(--wp--custom--line-height--lead);
+}
+
+.has-card-title-font-size {
+	line-height: var(--wp--custom--line-height--card-title);
+}
+
+.has-card-body-font-size {
+	line-height: var(--wp--custom--line-height--card-body);
+}
+
+.has-table-font-size {
+	line-height: var(--wp--custom--line-height--table);
+}
+
+/* Links inside running text get an underline: same colour as text otherwise. */
+:where(.wp-block-post-content) :where(p, li) a:where(:not(.wp-element-button)) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+
+/* Statement label "(a)" directly above its heading. */
+p.is-style-label {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--eyebrow);
+	line-height: var(--wp--custom--line-height--display);
+	text-align: center;
+}
+
+p.is-style-label + .wp-block-heading {
+	margin-block-start: 0;
+}
+
+p.is-style-lead {
+	font-size: var(--wp--preset--font-size--lead);
+	line-height: var(--wp--custom--line-height--lead);
+	text-align: center;
+}
+
+/* TextLink: Fjalla label under a short hairline. */
+p.is-style-text-link,
+.wp-block-read-more,
+.enps-pagination {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--link);
+	line-height: var(--wp--custom--line-height--display);
+	text-align: center;
+}
+
+/* Hairline on the link itself: exactly as long as the text. */
+p.is-style-text-link a,
+.wp-block-read-more,
+.enps-pagination a {
+	display: inline-block;
+	padding-top: 6px;
+	border-top: var(--wp--custom--rule--hair) solid currentcolor;
+	text-decoration: none;
+}
+
+.enps-pagination {
+	column-gap: var(--wp--preset--spacing--60);
+}
+
+.wp-block-read-more {
+	display: block;
+	width: fit-content;
+	margin-inline: auto;
+}
+
+/* ---------- Rules ---------- */
+
+hr.wp-block-separator.is-style-hair {
+	border-top-width: var(--wp--custom--rule--hair);
+}
+
+hr.wp-block-separator.is-style-mid {
+	border-top-width: var(--wp--custom--rule--mid);
+}
+
+/* ---------- Tables: horizontal rules only, never a box ---------- */
+
+.wp-block-table :is(td, th) {
+	border: 0;
+	border-top: var(--wp--custom--rule--hair) solid var(--wp--preset--color--noir);
+}
+
+.wp-block-table tr:last-child td {
+	border-bottom: var(--wp--custom--rule--hair) solid var(--wp--preset--color--noir);
+}
+
+/* ---------- Info table (contact, bank details, committee) ---------- */
+
+.wp-block-table.is-style-info {
+	margin: 0;
+}
+
+.wp-block-table.is-style-info table {
+	border-collapse: collapse;
+}
+
+.wp-block-table.is-style-info :is(td, th) {
+	border: 0;
+	border-top: var(--wp--custom--rule--thin) solid var(--wp--preset--color--noir);
+	padding: 0 var(--wp--preset--spacing--20) 0 0;
+	text-align: left;
+	vertical-align: top;
+	font-weight: 400;
+}
+
+.wp-block-table.is-style-info td:first-child:not(:last-child) {
+	width: 44%;
+}
+
+.wp-block-table.is-style-info :is(thead, tfoot) {
+	border: 0;
+}
+
+.wp-block-table.is-style-info tr:last-child td {
+	border-bottom: 0;
+}
+
+/* ---------- Principles row ---------- */
+
+.wp-block-columns.is-style-principles > .wp-block-column {
+	border-top: var(--wp--custom--rule--thin) solid var(--wp--preset--color--noir);
+	padding-top: var(--wp--preset--spacing--20);
+	font-size: var(--wp--preset--font-size--card-title);
+	line-height: var(--wp--custom--line-height--card-title);
+	font-weight: 700;
+	text-align: center;
+}
+
+/* ---------- Colour panels: no gaps between panels ---------- */
+
+/* "Comment aider ?" panel closing a project: bottom rule only. */
+.enps-project-aid {
+	border-top: 0 !important;
+}
+
+[class*="is-style-panel-"] + [class*="is-style-panel-"],
+.enps-aid + .enps-aid,
+[class*="is-style-panel-"] + .enps-aid {
+	margin-block-start: 0;
+}
+
+/* Aid blocks are separated by a rule (the first one sits on a panel's rule). */
+.enps-aid + .enps-aid {
+	border-top: var(--wp--custom--rule--thick) solid var(--wp--preset--color--noir);
+}
+
+/* Stacked on small screens, the text always comes before the photo. */
+@media (max-width: 781px) {
+
+	.enps-aid > .wp-block-column:has(> .wp-block-image) {
+		order: 1;
+	}
+}
+
+/* ---------- Blog ---------- */
+
+.enps-meta {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--eyebrow);
+	line-height: var(--wp--custom--line-height--display);
+	color: var(--wp--preset--color--bleu);
+	justify-content: center;
+}
+
+.enps-meta > * + *::before {
+	content: "/";
+	margin-inline-end: 0.4em;
+}
+
+/* Stacked on small screens, search and archives come before the posts. */
+@media (max-width: 781px) {
+
+	.enps-sidebar {
+		order: -1;
+	}
+}
+
+.enps-sidebar .wp-block-search__inside-wrapper {
+	border: 0;
+	border-bottom: var(--wp--custom--rule--hair) solid var(--wp--preset--color--noir);
+	padding: 0 0 6px;
+}
+
+.enps-sidebar .wp-block-search__input {
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--lead);
+	line-height: 1.375;
+	background: transparent;
+}
+
+.enps-sidebar .wp-block-search__button {
+	padding: 0;
+	margin-left: var(--wp--preset--spacing--20);
+	background: transparent;
+	color: var(--wp--preset--color--noir);
+}
+
+.enps-sidebar .wp-block-archives-list {
+	list-style: none;
+	padding: 0;
+}
+
+/* Latest news: 4, 2 or 1 cards per row, never an orphan row of 3 + 1. */
+.wp-block-post-template.enps-news-grid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+
+	.wp-block-post-template.enps-news-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1200px) {
+
+	.wp-block-post-template.enps-news-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.enps-news-card {
+	height: 100%;
+}
+
+.enps-news-card > .wp-block-group {
+	flex-grow: 1;
+}
+
+.enps-news-card .wp-block-read-more {
+	margin: auto auto 0;
+}
+
+/* ---------- Forms (Contact): a label and a hairline, never a box ---------- */
+
+:where(.wp-block-post-content) :is(input[type="text"], input[type="email"], textarea) {
+	border: 0;
+	border-bottom: var(--wp--custom--rule--hair) solid var(--wp--preset--color--noir);
+	border-radius: 0;
+	background: transparent;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--table);
+}
+
+/* ---------- InfoTable heading: white Fjalla on beige ---------- */
+
+.enps-table-heading {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--table);
+	line-height: var(--wp--custom--line-height--table);
+	color: var(--wp--preset--color--blanc);
+}
+
+.enps-table-heading + .wp-block-table {
+	margin-block-start: 10px;
+}
+
+/* ---------- Lists: en-dash bullets ---------- */
+
+ul.wp-block-list {
+	list-style: none;
+	padding-inline-start: 1.5em;
+}
+
+ul.wp-block-list > li::before {
+	content: "–";
+	display: inline-block;
+	width: 1.5em;
+	margin-inline-start: -1.5em;
+}
+
+/* ---------- Quote: bleu Lora Bold, centred ---------- */
+
+.wp-block-quote {
+	text-align: center;
+}
+
+.wp-block-quote cite {
+	display: block;
+	margin-top: var(--wp--preset--spacing--20);
+	font-size: var(--wp--preset--font-size--card-body);
+	font-weight: 400;
+	font-style: normal;
+	color: var(--wp--preset--color--noir);
+}
+
+/* Small map images keep their natural size. */
+.wp-block-image.size-medium img {
+	width: auto;
+}
+
+/* Cropped photos always fill their column, even when the file is smaller. */
+.wp-block-image img[style*="aspect-ratio"] {
+	width: 100%;
+}
+
+/* Project map: centred under the title, same size on every project. */
+.wp-block-image.enps-project-map {
+	margin-block: var(--wp--preset--spacing--40);
+}
+
+.wp-block-image.enps-project-map img {
+	width: min(420px, 100%) !important;
+	height: auto;
+}
