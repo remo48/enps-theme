@@ -53,12 +53,29 @@ WordPress then stores a copy in the database that overrides the theme file, and 
 updates of that template no longer show. If it happened, Site Editor › Templates › ⋮ › *Reset*
 returns it to the theme's version.
 
+## Repository rules
+
+`.github/rulesets/` holds the GitHub rulesets (import them under Settings › Rules › Rulesets):
+
+- `main.json` – `main` cannot be deleted or force-pushed and only changes through pull requests
+  whose CI checks (`lint`, `php (7.4)`, `php (8.3)`, `build`) passed.
+- `release-tags.json` – `v*` tags cannot be moved or deleted, so a published version never changes.
+
+If you rename a CI job, update the check names in `main.json` and re-import it.
+
 ## Releasing to enps.ch
+
+`main` only accepts pull requests with green CI, so the version bump is a pull request too:
 
 ```sh
 git switch main && git pull
-npm version minor        # or patch / major / 1.4.0 – bumps package.json and style.css, commits, tags v1.x.y
-git push --follow-tags
+git switch -c release/next
+npm run release:bump -- minor   # or patch / major / 1.4.0 – updates package.json and style.css
+git commit -am "Release $(node -p 'require("./package.json").version')"
+git push -u origin HEAD         # open the pull request, merge it when CI is green
+
+git switch main && git pull
+npm run release:tag             # tags vX.Y.Z on main and pushes the tag
 ```
 
 The tag starts `.github/workflows/release.yml`, which checks that the tag matches

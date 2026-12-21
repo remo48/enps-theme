@@ -16,7 +16,9 @@
     "format": "wp-scripts format themes",
     "lint": "npm run lint:css && npm run lint:js",
     "build": "bash bin/build.sh",
-    "version": "node bin/sync-version.js && git add themes/enps/style.css"
+    "version": "node bin/sync-version.js && git add themes/enps/style.css",
+    "release:bump": "npm version --no-git-tag-version",
+    "release:tag": "bash bin/tag-release.sh"
   },
   "devDependencies": {
     "@wordpress/env": "^12.4.1",
